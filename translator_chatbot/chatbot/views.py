@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import JsonResponse
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.csrf import ensure_csrf_cookie
 from django.contrib.auth import get_user_model
 from django.contrib import messages
 import os
@@ -60,11 +61,13 @@ except ImportError:
 
 # Create your views here.
 
+@ensure_csrf_cookie
 def landing_page(request):
     """Render the landing/home page - accessible without login"""
     return render(request, 'home.html')
 
 
+@ensure_csrf_cookie
 @login_required(login_url='/login/')
 def chatbot_view(request):
     """Render the chatbot page - requires login"""
@@ -301,6 +304,7 @@ def speak(request):
 
 # Authentication Views
 
+@ensure_csrf_cookie
 def login_view(request):
     """Handle user login"""
     if request.method == 'POST':
@@ -344,6 +348,7 @@ def login_view(request):
     return render(request, 'login.html')
 
 
+@ensure_csrf_cookie
 def register_view(request):
     """Handle user registration"""
     if request.method == 'POST':

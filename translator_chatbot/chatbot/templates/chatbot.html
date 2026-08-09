@@ -286,7 +286,7 @@
     <!-- Header -->
     <header class="header">
         <a href="/chatbot/" class="logo">
-            🌐 Language Translation Chatbot
+            <i class="fas fa-language me-2"></i>Language Translation Chatbot
         </a>
         <div class="user-info">
             <span class="user-name">Welcome, {{ user.username }}</span>
@@ -297,7 +297,7 @@
     <!-- Main Translator Interface -->
     <div class="main-container">
         <div class="translator-container">
-            <h2>🌐 Language Translation Chatbot Translator</h2>
+            <h2><i class="fas fa-language me-2"></i>Language Translation Chatbot Translator</h2>
             
             <div class="chat-box" id="chat-box">
                 <div class="message bot-message">
@@ -443,9 +443,9 @@
             </div>
 
             <div class="btn-group">
-                <button class="translate-btn" onclick="translateText()">🔄 Translate</button>
-                <button class="mic-btn" id="mic-btn" onclick="toggleRecording()">🎤 Voice</button>
-                <button class="speaker-btn" onclick="toggleAudioOutput()" id="speaker-btn" title="When ON, new translations will auto-play audio">🔊 Auto-play</button>
+                <button class="translate-btn" onclick="translateText()"><i class="fas fa-sync-alt me-1"></i>Translate</button>
+                <button class="mic-btn" id="mic-btn" onclick="toggleRecording()"><i class="fas fa-microphone me-1"></i>Voice</button>
+                <button class="speaker-btn" onclick="toggleAudioOutput()" id="speaker-btn" title="When ON, new translations will auto-play audio"><i class="fas fa-volume-up me-1"></i>Auto-play</button>
             </div>
 
         </div>
@@ -500,7 +500,7 @@
             audioOutputEnabled = !audioOutputEnabled;
             const btn = document.getElementById('speaker-btn');
             btn.classList.toggle('active', audioOutputEnabled);
-            btn.textContent = audioOutputEnabled ? '🔊 Auto-play: ON' : '🔊 Auto-play';
+            btn.innerHTML = audioOutputEnabled ? '<i class="fas fa-volume-up me-1"></i>Auto-play: ON' : '<i class="fas fa-volume-up me-1"></i>Auto-play';
         }
 
         function toggleRecording() {
@@ -628,7 +628,7 @@
 
             const labelHtml = isUser
                 ? '<div class="message-label">You</div>'
-                : '<div class="message-label">Assistant <button class="msg-speaker-btn" title="Listen">🔊</button></div>';
+                : '<div class="message-label">Assistant <button class="msg-speaker-btn" title="Listen"><i class="fas fa-volume-up"></i></button></div>';
 
             messageDiv.innerHTML = labelHtml + text;
             chatBox.appendChild(messageDiv);
@@ -752,7 +752,7 @@
 
                     // Show explicit audio error if any
                     if (data.audio_error) {
-                        addMessage('⚠️ Audio unavailable: ' + data.audio_error, false);
+                        addMessage('<i class="fas fa-exclamation-triangle me-1"></i>Audio unavailable: ' + data.audio_error, false);
                     }
                 } else {
                     addMessage('Error: ' + data.error, false);

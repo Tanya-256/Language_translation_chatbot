@@ -74,6 +74,7 @@
         </div>
         <div class="register-body">
             <form id="registerForm">
+                {% csrf_token %}
                 <div class="mb-3">
                     <label class="form-label">Email Address</label>
                     <input type="email" class="form-control" id="email" name="email" required>
